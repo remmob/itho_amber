@@ -2,6 +2,7 @@
 ![Downloads](https://img.shields.io/github/downloads/remmob/itho_amber/total 'Downloads')
 ![Beta Release](https://img.shields.io/github/v/release/remmob/itho_amber?display_name=release&include_prereleases)
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg 'Default Home Assistant community store')](https://github.com/custom-components/hacs)
+[![Marketplace](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg 'Home Assistant Marketplace')](https://my.home-assistant.io/redirect/marketplace_repository/?owner=remmob&repository=itho_amber&category=integration)
 [![total issues](https://img.shields.io/github/issues/remmob/itho_amber 'Total issues')](https://github.com/remmob/itho_amber/issues)
 ![Stars](https://img.shields.io/github/stars/remmob/itho_amber)
 
@@ -45,6 +46,28 @@ It is possible to use a Raspberry Pi 2 or higer as gateway with
 [this](https://github.com/3cky/mbusd) software.
 
 # Installation
+### Marketplace (Home Assistant 2026.11 and newer)
+
+Since Home Assistant 2026.11, HACS is built into Home Assistant as the **Marketplace**. Itho Amber is available there.
+
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=remmob&repository=itho_amber&category=integration)
+
+1. Go to **Settings** > **Marketplace**.
+2. Search for **Itho Amber** and open it (or use the button above).
+3. Click **Download**.
+4. **Restart Home Assistant**.
+
+### HACS (default store, Home Assistant 2026.10 and older)
+
+Itho Amber is available in the [HACS](https://hacs.xyz) default store.
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=remmob&repository=itho_amber&category=integration)
+
+1. Open **HACS** in Home Assistant.
+2. Search for **Itho Amber** and open it (or use the button above).
+3. Click **Download**.
+4. **Restart Home Assistant**.
+
 ### HACS Custom Repository
 On the HACS main page, hit the triple dots menu upper right corner.
 click on custom repositories and add https://github.com/remmob/itho_amber as URL
