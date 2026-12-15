@@ -156,16 +156,16 @@ class AmberModbusHub(DataUpdateCoordinator[dict]):
         from another register, so the sensor kept reporting the suffix of the
         firmware the integration was written against. A firmware update that
         changed only the suffix left the sensor showing the old one. An unknown
-        code is reported without a suffix instead of with a made up one; the
-        raw code stays visible in the "Software version code" sensor so it can
-        be added to SOFTWARE_VERSION_SUFFIX.
+        code gets no made up suffix; the version is shown with the raw code
+        behind it, e.g. "2.27 (code 5)", so it can be reported and added to
+        SOFTWARE_VERSION_SUFFIX.
         """
         suffix = SOFTWARE_VERSION_SUFFIX.get(code)
         if suffix is None and code not in self._unknown_version_codes:
             self._unknown_version_codes.add(code)
             _LOGGER.warning(
                 f"Unknown software version code {code} in register 502. The software "
-                f"version is reported without a suffix. Please report this code together "
+                f"version is reported with the code instead of a suffix. Please report this code together "
                 f"with the version shown on the heat pump display so it can be added."
             )
         return suffix
@@ -557,11 +557,13 @@ class AmberModbusHub(DataUpdateCoordinator[dict]):
                         if key == 501:
                             # Software version: the number comes from register 501,
                             # the suffix behind it from the version code in register
-                            # 502 (code 1 -> "2.29-Z", code 3 -> "2.29-T3").
+                            # 502 (code 1 -> "2.29-Z", code 3 -> "2.29-T3"). An
+                            # unknown code is shown as e.g. "2.27 (code 5)" so it can
+                            # be reported and added to SOFTWARE_VERSION_SUFFIX.
                             code = newdecoder[register_map[502]]
                             suffix = self._decode_version_suffix(code)
                             version = fmt.format(str(val))
-                            data[str(key)] = f"{version}-{suffix}" if suffix else version
+                            data[str(key)] = f"{version}-{suffix}" if suffix else f"{version} (code {code})"
                             _LOGGER.debug(
                                 f"Software version decode: 501={newdecoder[index]} -> {val}, "
                                 f"502={code} -> suffix {suffix!r}, result {data[str(key)]!r}"

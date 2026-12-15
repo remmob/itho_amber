@@ -274,6 +274,7 @@ LEGIONELLA_DAYS = [
 ]
 
 SERVICE_SET_LEGIONELLA_SCHEDULE = "set_legionella_schedule"
+SERVICE_EXPORT_CSV = "export_csv"
 
 # Software version suffix as shown on the heat pump display.
 #
@@ -284,8 +285,8 @@ SERVICE_SET_LEGIONELLA_SCHEDULE = "set_legionella_schedule"
 #   3 -> firmware 2.29-T3 (register 502 read 3 before the update)
 #   1 -> firmware 2.29-Z  (register 502 read 1 after the update)
 # An unknown code is logged once with a warning and the version is reported
-# without a suffix, so the sensor never shows a build the heat pump does not
-# report. Add new codes here as they turn up.
+# with the raw code behind it, e.g. "2.27 (code 5)", so the sensor never shows
+# a made up build and the code can be reported. Add new codes here as they turn up.
 SOFTWARE_VERSION_SUFFIX = {
     1: "Z",
     3: "T3",

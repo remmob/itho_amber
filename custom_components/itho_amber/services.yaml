@@ -27,3 +27,12 @@ set_legionella_schedule:
       example: "06:45:00"
       selector:
         time:
+
+export_csv:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: itho_amber
+          multiple: true

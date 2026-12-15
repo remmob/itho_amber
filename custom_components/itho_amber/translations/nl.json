@@ -104,6 +104,16 @@
           "description": "De Amber-warmtepomp die je wilt instellen. Alleen nodig als er meer dan een is ingesteld."
         }
       }
+    },
+    "export_csv": {
+      "name": "Exporteer naar CSV",
+      "description": "Schrijft alle instellingen, de softwareversies en de huidige werkmodus naar een CSV-bestand in /config/itho_amber_export en toont een melding met een downloadlink.",
+      "fields": {
+        "device_id": {
+          "name": "Warmtepomp",
+          "description": "De Amber-warmtepomp die je wilt exporteren. Alleen nodig als er meer dan een is ingesteld."
+        }
+      }
     }
   },
   "selector": {

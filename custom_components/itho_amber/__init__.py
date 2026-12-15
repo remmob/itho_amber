@@ -21,6 +21,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 
 from . import connection
+from .export import async_export_csv, async_register_export_view
 from .frontend import async_register_frontend
 from .repairs import async_align_new_entity_ids, async_migrate_temperature_typo
 
@@ -29,6 +30,7 @@ from .const import (
     DEFAULT_NAME,
     LEGIONELLA_DAYS,
     SERVICE_SET_LEGIONELLA_SCHEDULE,
+    SERVICE_EXPORT_CSV,
     DEFAULT_SCAN_INTERVAL,
     # New notification config
     CONF_NOTIFY_ALARMS_MOBILE,
@@ -74,7 +76,7 @@ CONFIG_SCHEMA = vol.Schema(
     {DOMAIN: vol.Schema({cv.slug: AMBER_MODBUS_SCHEMA})}, extra=vol.ALLOW_EXTRA
 )
 
-PLATFORMS = ["sensor", "switch", "number", "select"]
+PLATFORMS = ["sensor", "switch", "number", "select", "button"]
 REQUIRED_VERSION = Version("2025.10.0")
 
 async def async_setup(_hass: HomeAssistant, _config: dict) -> bool:
@@ -156,6 +158,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     alarm_monitor.start_monitoring()
 
     _async_register_services(hass)
+    async_register_export_view(hass)
 
     # Serve the integration's own Lovelace cards. A failure here must not stop
     # the heat pump from working, so it is logged and shrugged off.
@@ -205,6 +208,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         # offered in the UI without anything behind them.
         if not hass.data[DOMAIN]:
             hass.services.async_remove(DOMAIN, SERVICE_SET_LEGIONELLA_SCHEDULE)
+            hass.services.async_remove(DOMAIN, SERVICE_EXPORT_CSV)
 
     return unload_ok
 
@@ -213,6 +217,13 @@ SET_LEGIONELLA_SCHEDULE_SCHEMA = vol.Schema(
     {
         vol.Required("days"): vol.All(cv.ensure_list, [vol.In(LEGIONELLA_DAYS)]),
         vol.Required("time"): cv.time,
+        vol.Optional("device_id"): vol.All(cv.ensure_list, [cv.string]),
+    }
+)
+
+
+EXPORT_CSV_SCHEMA = vol.Schema(
+    {
         vol.Optional("device_id"): vol.All(cv.ensure_list, [cv.string]),
     }
 )
@@ -277,4 +288,18 @@ def _async_register_services(hass: HomeAssistant) -> None:
         SERVICE_SET_LEGIONELLA_SCHEDULE,
         async_set_legionella_schedule,
         schema=SET_LEGIONELLA_SCHEDULE_SCHEMA,
+    )
+
+    async def async_export(call: ServiceCall) -> None:
+        """Export the settings of the selected heat pump(s) to CSV."""
+        device_ids = call.data.get("device_id") or [None]
+        for device_id in device_ids:
+            hub = _resolve_hub(hass, device_id)
+            await async_export_csv(hass, hub.name)
+
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_EXPORT_CSV,
+        async_export,
+        schema=EXPORT_CSV_SCHEMA,
     )

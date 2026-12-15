@@ -104,6 +104,16 @@
           "description": "The Amber heat pump to set. Only needed when more than one is set up."
         }
       }
+    },
+    "export_csv": {
+      "name": "Export to CSV",
+      "description": "Writes all settings, the software versions and the current working mode to a CSV file in /config/itho_amber_export and posts a notification with a download link.",
+      "fields": {
+        "device_id": {
+          "name": "Heat pump",
+          "description": "The Amber heat pump to export. Only needed when more than one is set up."
+        }
+      }
     }
   },
   "selector": {
