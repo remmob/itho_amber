@@ -1,8 +1,9 @@
 name: Prune pre-releases
 
 # Keeps the release list short. After a new beta only the two newest
-# pre-releases stay listed; after a stable release every beta of that version
-# goes. Only the release pages are removed: the git tags stay, so any beta can
+# pre-releases of that same version stay listed (betas of another version, e.g.
+# 1.4.0 next to 1.5.0, are left alone); after a stable release every beta of
+# that version goes. Only the release pages are removed: the git tags stay, so any beta can
 # still be checked out or published again. Beta release notes are cumulative,
 # so the newest beta still carries the notes of the removed ones.
 on:
@@ -29,7 +30,10 @@ jobs:
             | sort -r | awk '{print $2}')
 
           if [ "$PRERELEASE" = "true" ]; then
-            doomed=$(echo "$betas" | tail -n +3)
+            # v1.5.0-beta3 -> 1.5.0: keep the two newest betas of this version only.
+            version="${TAG#[vV]}"
+            version="${version%%-*}"
+            doomed=$(echo "$betas" | grep -iE "^v${version//./\\.}-" | tail -n +3 || true)
           else
             version="${TAG#[vV]}"
             doomed=$(echo "$betas" | grep -iE "^v${version//./\\.}-" || true)
