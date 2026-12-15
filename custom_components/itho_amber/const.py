@@ -284,10 +284,12 @@ SERVICE_EXPORT_CSV = "export_csv"
 # looked up. Codes confirmed on a real unit:
 #   3 -> firmware 2.29-T3 (register 502 read 3 before the update)
 #   1 -> firmware 2.29-Z  (register 502 read 1 after the update)
+#   0 -> firmware 2.29-III (reported by a user, 2026-12-15)
 # An unknown code is logged once with a warning and the version is reported
 # with the raw code behind it, e.g. "2.27 (code 5)", so the sensor never shows
 # a made up build and the code can be reported. Add new codes here as they turn up.
 SOFTWARE_VERSION_SUFFIX = {
+    0: "III",
     1: "Z",
     3: "T3",
 }
